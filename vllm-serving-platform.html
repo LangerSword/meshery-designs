@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vLLM Serving Platform — Meshery Design</title>
+<style>
+  @page { size: A4; margin: 15mm 14mm 14mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "DejaVu Serif", Georgia, serif;
+    font-size: 9.0pt; line-height: 1.4; color: #14110f; margin: 0;
+  }
+  h1 { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+       font-size: 19pt; letter-spacing: -0.5pt; margin: 0 0 2mm 0; font-weight: 700; }
+  .sub { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+         font-size: 8.2pt; letter-spacing: 0.6pt; text-transform: uppercase;
+         color: #6b625a; margin-bottom: 6mm; }
+  h2 { font-family: "DejaVu Sans", Helvetica, Arial, sans-serif;
+       font-size: 8.6pt; letter-spacing: 1.1pt; text-transform: uppercase;
+       color: #8a3d20; margin: 5mm 0 2mm 0; padding-bottom: 1.2mm;
+       border-bottom: 0.6pt solid #d8cec4; font-weight: 700;
+       break-after: avoid; page-break-after: avoid; }
+  h2.pb { break-before: page; page-break-before: always; margin-top: 0; }
+  p { margin: 0 0 2.6mm 0; }
+  .lede { font-size: 10.6pt; line-height: 1.45; }
+  table { width: 100%; border-collapse: collapse; font-family: "DejaVu Sans", Helvetica, sans-serif; font-size: 7.7pt; }
+  th { text-align: left; font-weight: 700; color: #6b625a; text-transform: uppercase;
+       letter-spacing: 0.5pt; font-size: 6.8pt; border-bottom: 0.8pt solid #14110f; padding: 0 2mm 1.2mm 0; }
+  td { padding: 0.82mm 2mm 0.82mm 0; border-bottom: 0.3pt solid #e6ded6; vertical-align: top; }
+  td.k { font-weight: 700; width: 27%; }
+  td.n { width: 33%; font-family: "DejaVu Sans Mono", monospace; font-size: 7.1pt; }
+  ul { margin: 0 0 2.4mm 0; padding-left: 4.6mm; }
+  li { margin-bottom: 1.2mm; }
+  .grid { display: flex; gap: 7mm; }
+  .grid > div { flex: 1; }
+  .note { background: #f6f1ea; border-left: 2pt solid #8a3d20; padding: 2.3mm 3mm; font-size: 8.2pt; }
+  .arch { font-family: "DejaVu Sans Mono", monospace; font-size: 7.4pt; line-height: 1.5;
+          background: #faf7f3; border: 0.4pt solid #e6ded6; padding: 3mm; white-space: pre; }
+  footer { margin-top: 4mm; padding-top: 2mm; border-top: 0.4pt solid #d8cec4;
+           break-inside: avoid; page-break-inside: avoid;
+           font-family: "DejaVu Sans", Helvetica, sans-serif; font-size: 7pt; color: #6b625a; }
+  .footnote { font-family: "DejaVu Sans", Helvetica, sans-serif; font-size: 7.6pt;
+              color: #6b625a; margin-top: 2.2mm; line-height: 1.4; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<h1>vLLM Serving Platform</h1>
+<div class="sub">A Meshery design &nbsp;·&nbsp; Lakshaya Sharma &nbsp;·&nbsp; Meshery Playground</div>
+
+<p class="lede">Two language models served behind one OpenAI-compatible gateway, sharing a single weight cache. The design covers GPU scheduling, multi-minute model warm-up, token-streaming ingress and the safety objects that keep a GPU workload from being evicted mid-request.</p>
+
+<h2>What the design does</h2>
+<p>A client calls one endpoint. The gateway reads the requested model name and sends the request to the matching vLLM worker. Both workers read model weights from the same ReadWriteMany volume, so the second model does not download another fifteen gigabytes. The gateway holds the client-facing timeout budget; the workers hold the GPU.</p>
+
+<h2>Architecture</h2>
+<div class="arch">client
+  │  HTTPS — ingress llm.internal · 900s read timeout · buffering off
+  ▼
+llm-gateway   LiteLLM · 2 replicas · HPA 2→6 on CPU
+  ├─ qwen2.5-7b-instruct ──▶ vllm-primary :8000   1× GPU · 32k ctx
+  └─ qwen2.5-coder-7b ────▶ vllm-coder   :8000   1× GPU · 16k ctx
+                                  │             │
+                                  └──────┬──────┘
+                                         ▼
+                          PVC model-cache   RWX · 200Gi
+                          CronJob model-cache-gc   reclaims .incomplete</div>
+
+<h2>Components — 17 total, all from the Kubernetes model</h2>
+<table>
+  <tr><th>Kind</th><th>Name</th><th>Role</th></tr>
+  <tr><td class="k">Ingress</td><td class="n">llm-gateway</td><td>Single entry point; streaming-safe timeouts</td></tr>
+  <tr><td class="k">Service</td><td class="n">llm-gateway</td><td>ClusterIP for the router</td></tr>
+  <tr><td class="k">Deployment</td><td class="n">llm-gateway</td><td>LiteLLM proxy: model routing, retries, cooldowns</td></tr>
+  <tr><td class="k">HorizontalPodAutoscaler</td><td class="n">llm-gateway</td><td>CPU 70%, 2→6 replicas</td></tr>
+  <tr><td class="k">ConfigMap</td><td class="n">gateway-routing</td><td>Model-to-upstream map, timeout and retry policy</td></tr>
+  <tr><td class="k">Service</td><td class="n">vllm-primary</td><td>Fast path for the chat model</td></tr>
+  <tr><td class="k">Deployment</td><td class="n">vllm-primary</td><td>vLLM, Qwen2.5-7B-Instruct, 32k context</td></tr>
+  <tr><td class="k">ConfigMap</td><td class="n">vllm-primary-args</td><td>Engine flags for the primary worker</td></tr>
+  <tr><td class="k">Service</td><td class="n">vllm-coder</td><td>Fast path for the code model</td></tr>
+  <tr><td class="k">Deployment</td><td class="n">vllm-coder</td><td>vLLM, Qwen2.5-Coder-7B-Instruct, 16k context</td></tr>
+  <tr><td class="k">ConfigMap</td><td class="n">vllm-coder-args</td><td>Engine flags for the code worker</td></tr>
+  <tr><td class="k">PersistentVolumeClaim</td><td class="n">model-cache</td><td>Shared Hugging Face weight cache, 200Gi, RWX</td></tr>
+  <tr><td class="k">Secret</td><td class="n">hf-credentials</td><td>Hub token, injected as an env var</td></tr>
+  <tr><td class="k">PodDisruptionBudget</td><td class="n">vllm-primary</td><td>Keeps one GPU worker alive during drains</td></tr>
+  <tr><td class="k">NetworkPolicy</td><td class="n">vllm-egress</td><td>Egress limited to DNS and 443 only</td></tr>
+  <tr><td class="k">CronJob</td><td class="n">model-cache-gc</td><td>Weekly reclaim of partial downloads</td></tr>
+  <tr><td class="k">ServiceAccount</td><td class="n">llm-gateway</td><td>Identity shared by the serving pods</td></tr>
+</table>
+<p class="footnote">The disruption budget covers the primary worker only. The code worker runs at one replica by choice, so a second budget would block node drains entirely.</p>
+
+<h2 class="pb">Decisions that matter for LLM serving</h2>
+<div class="grid">
+  <div>
+    <ul>
+      <li><strong>Shared memory volume.</strong> <code>/dev/shm</code> is mounted as an in-memory emptyDir with an 8Gi cap. vLLM's multiprocessing backend passes tensors through shared memory and the 64Mi container default is not enough.</li>
+      <li><strong>Startup probe, not just liveness.</strong> Loading a 7B model takes minutes. A liveness probe alone restarts the pod mid-warmup, forever. The startup probe allows 36 attempts at ten seconds.</li>
+      <li><strong>Prefix caching and chunked prefill.</strong> Both are enabled. They are the two flags that change throughput for repeated chat prompts and long inputs.</li>
+    </ul>
+  </div>
+  <div>
+    <ul>
+      <li><strong>FP8 KV cache.</strong> Halves cache memory, which buys context length on a single card.</li>
+      <li><strong>ReadWriteMany weights.</strong> One download serves both workers. On a single node this becomes ReadWriteOnce and the sharing is lost.</li>
+      <li><strong>No autoscaling on the GPU workers.</strong> Queue depth is the correct signal and it needs prometheus-adapter. Scaling on CPU only starts more model downloads.</li>
+      <li><strong>Streaming timeouts.</strong> The ingress carries a 900 second read timeout and buffering is off. The nginx default of sixty seconds cuts long generations.</li>
+    </ul>
+  </div>
+</div>
+
+<h2>Verification</h2>
+<div class="note">
+The manifest was reference-checked before import: every Service selector resolves to a workload, and every ConfigMap, Secret, PVC, Ingress, HPA and PDB reference resolves. Meshery accepted all seventeen components. Meshery's own validator reports zero errors.
+</div>
+<p style="margin-top:2.6mm">One reproducible defect found during this work: <code>autoscaling/v2</code> HorizontalPodAutoscaler is silently dropped by the import registry in this Playground build, while <code>autoscaling/v1</code> is accepted. A second: the design is stored with <code>relationships: null</code> — components are kept, edges are not derived at import, so the topology renders unconnected until the design is opened in the Designer.</p>
+
+<h2>Known limitations</h2>
+<ul class="lim">
+  <li>The weight cache assumes a ReadWriteMany storage class. On a single node it degrades to one copy per worker and the sharing benefit disappears.</li>
+  <li>GPU workers do not autoscale. Queue-depth scaling needs prometheus-adapter and a custom metric, which sits outside this design.</li>
+  <li>The key-value cache is per pod. Two replicas of the same model do not share it, so long prompts are recomputed on each.</li>
+  <li>The cache is not pre-warmed. A cold cluster pulls weights on first start, which is why the startup probe allows six minutes.</li>
+</ul>
+
+<footer>Design ID 0857e0d0-e01a-4df9-ad8a-a4b2ff3a9ec4 in the Meshery Playground under Configuration → Designs.<br>
+Machine-readable design and source manifest: github.com/LangerSword/meshery-designs<br>
+Meshery design · schemaVersion designs.meshery.io/v1beta3 · 17 components · 11 kinds · prepared for the Meshery LFX Mentorship application</footer>
+
+</body>
+</html>
