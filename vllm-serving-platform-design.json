@@ -1,0 +1,2284 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "name": "vLLM Serving Platform",
+  "schemaVersion": "designs.meshery.io/v1beta3",
+  "version": "0.0.1",
+  "components": [
+    {
+      "id": "40676133-05b8-4e29-9982-7f145a93ff9b",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "llm-gateway",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "bottom-round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/serviceaccount-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/serviceaccount-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "llm-gateway"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "ServiceAccount",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "4811d539-5b01-4ee3-8698-5f91e329c4b6",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "hf-credentials",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-clip": "node",
+        "background-image-containment": "over",
+        "background-opacity": 0,
+        "height": 32,
+        "padding": 1,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "shield",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/secret-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/secret-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/secret-white.svg",
+        "width": 32
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "hf-credentials"
+        },
+        "stringData": {
+          "HF_TOKEN": "replace-me"
+        },
+        "type": "Opaque"
+      },
+      "component": {
+        "version": "v1",
+        "kind": "Secret",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "f80a65f6-fab8-4b28-b7bb-c74cc521f32c",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-primary-args",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "bottom-round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/configmap-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/configmap-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "data": {
+          "GPU_MEMORY_UTILIZATION": "0.90",
+          "KV_CACHE_DTYPE": "fp8",
+          "MAX_MODEL_LEN": "32768",
+          "MAX_NUM_SEQS": "32",
+          "MODEL_ID": "Qwen/Qwen2.5-7B-Instruct",
+          "SERVED_NAME": "qwen2.5-7b-instruct"
+        },
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm-primary",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-primary-args"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "449afada-c895-45be-8229-e45dd068d60f",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-coder-args",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "bottom-round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/configmap-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/configmap-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "data": {
+          "GPU_MEMORY_UTILIZATION": "0.90",
+          "KV_CACHE_DTYPE": "fp8",
+          "MAX_MODEL_LEN": "16384",
+          "MAX_NUM_SEQS": "16",
+          "MODEL_ID": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "SERVED_NAME": "qwen2.5-coder-7b-instruct"
+        },
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm-coder",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-coder-args"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "d66c5952-a1b3-4701-b4c3-d8266c759cbb",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "gateway-routing",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "bottom-round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/configmap-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/configmap-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "data": {
+          "VLLM_API_KEY": "replace-me",
+          "config.yaml": "model_list:\n  - model_name: qwen2.5-7b-instruct\n    litellm_params:\n      model: openai/qwen2.5-7b-instruct\n      api_base: http://vllm-primary:8000/v1\n      api_key: os.environ/VLLM_API_KEY\n    model_info:\n      mode: chat\n  - model_name: qwen2.5-coder-7b-instruct\n    litellm_params:\n      model: openai/qwen2.5-coder-7b-instruct\n      api_base: http://vllm-coder:8000/v1\n      api_key: os.environ/VLLM_API_KEY\n    model_info:\n      mode: chat\nrouter_settings:\n  routing_strategy: simple-shuffle\n  num_retries: 2\n  timeout: 600\n  allowed_fails: 2\n  cooldown_time: 30\nlitellm_settings:\n  drop_params: true\n  request_timeout: 600\n"
+        },
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "gateway-routing"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "ConfigMap",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "986daaaa-b8c2-43d2-b8e8-0cfb6defde32",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "model-cache",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/persistentvolumeclaim-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/persistentvolumeclaim-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "annotations": {
+            "vllm.io/note": "requires RWX storage class"
+          },
+          "labels": {
+            "app.kubernetes.io/name": "vllm",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "model-cache"
+        },
+        "spec": {
+          "accessModes": [
+            "ReadWriteMany"
+          ],
+          "resources": {
+            "requests": {
+              "storage": "200Gi"
+            }
+          }
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "PersistentVolumeClaim",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "bd45f6d1-440c-4c09-97c1-ec6fc128f328",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-primary",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-image": "none",
+        "background-opacity": 0.5,
+        "border-width": 2,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/deployment-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/deployment-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/deployment-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "parent",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/component": "inference",
+            "app.kubernetes.io/name": "vllm-primary",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-primary"
+        },
+        "spec": {
+          "replicas": 1,
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "vllm-primary"
+            }
+          },
+          "strategy": {
+            "type": "Recreate"
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/name": "vllm-primary",
+                "app.kubernetes.io/part-of": "vllm-platform"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "args": [
+                    "--model=$(MODEL_ID)",
+                    "--served-model-name=$(SERVED_NAME)",
+                    "--max-model-len=$(MAX_MODEL_LEN)",
+                    "--max-num-seqs=$(MAX_NUM_SEQS)",
+                    "--gpu-memory-utilization=$(GPU_MEMORY_UTILIZATION)",
+                    "--kv-cache-dtype=$(KV_CACHE_DTYPE)",
+                    "--enable-prefix-caching",
+                    "--enable-chunked-prefill",
+                    "--disable-log-requests",
+                    "--host=0.0.0.0",
+                    "--port=8000"
+                  ],
+                  "env": [
+                    {
+                      "name": "HF_TOKEN",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "HF_TOKEN",
+                          "name": "hf-credentials"
+                        }
+                      }
+                    },
+                    {
+                      "name": "HF_HOME",
+                      "value": "/models/huggingface"
+                    }
+                  ],
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "vllm-primary-args"
+                      }
+                    }
+                  ],
+                  "image": "vllm/vllm-openai:v0.11.0",
+                  "imagePullPolicy": "IfNotPresent",
+                  "livenessProbe": {
+                    "failureThreshold": 3,
+                    "httpGet": {
+                      "path": "/health",
+                      "port": "http"
+                    },
+                    "periodSeconds": 30,
+                    "timeoutSeconds": 5
+                  },
+                  "name": "vllm",
+                  "ports": [
+                    {
+                      "containerPort": 8000,
+                      "name": "http"
+                    }
+                  ],
+                  "readinessProbe": {
+                    "httpGet": {
+                      "path": "/health",
+                      "port": "http"
+                    },
+                    "periodSeconds": 10,
+                    "timeoutSeconds": 3
+                  },
+                  "resources": {
+                    "limits": {
+                      "memory": "24Gi",
+                      "nvidia.com/gpu": "1"
+                    },
+                    "requests": {
+                      "cpu": "4",
+                      "memory": "16Gi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 36,
+                    "httpGet": {
+                      "path": "/health",
+                      "port": "http"
+                    },
+                    "periodSeconds": 10
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/models",
+                      "name": "model-cache"
+                    },
+                    {
+                      "mountPath": "/dev/shm",
+                      "name": "shm"
+                    }
+                  ]
+                }
+              ],
+              "serviceAccountName": "llm-gateway",
+              "volumes": [
+                {
+                  "name": "model-cache",
+                  "persistentVolumeClaim": {
+                    "claimName": "model-cache"
+                  }
+                },
+                {
+                  "emptyDir": {
+                    "medium": "Memory",
+                    "sizeLimit": "8Gi"
+                  },
+                  "name": "shm"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "component": {
+        "version": "apps/v1",
+        "kind": "Deployment",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "e3d0ca30-bc25-495a-918d-a48f76e08c12",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-coder",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-image": "none",
+        "background-opacity": 0.5,
+        "border-width": 2,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/deployment-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/deployment-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/deployment-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "parent",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/component": "inference",
+            "app.kubernetes.io/name": "vllm-coder",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-coder"
+        },
+        "spec": {
+          "replicas": 1,
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "vllm-coder"
+            }
+          },
+          "strategy": {
+            "type": "Recreate"
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/name": "vllm-coder",
+                "app.kubernetes.io/part-of": "vllm-platform"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "args": [
+                    "--model=$(MODEL_ID)",
+                    "--served-model-name=$(SERVED_NAME)",
+                    "--max-model-len=$(MAX_MODEL_LEN)",
+                    "--max-num-seqs=$(MAX_NUM_SEQS)",
+                    "--gpu-memory-utilization=$(GPU_MEMORY_UTILIZATION)",
+                    "--kv-cache-dtype=$(KV_CACHE_DTYPE)",
+                    "--enable-prefix-caching",
+                    "--disable-log-requests",
+                    "--host=0.0.0.0",
+                    "--port=8000"
+                  ],
+                  "env": [
+                    {
+                      "name": "HF_TOKEN",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "HF_TOKEN",
+                          "name": "hf-credentials"
+                        }
+                      }
+                    },
+                    {
+                      "name": "HF_HOME",
+                      "value": "/models/huggingface"
+                    }
+                  ],
+                  "envFrom": [
+                    {
+                      "configMapRef": {
+                        "name": "vllm-coder-args"
+                      }
+                    }
+                  ],
+                  "image": "vllm/vllm-openai:v0.11.0",
+                  "imagePullPolicy": "IfNotPresent",
+                  "name": "vllm",
+                  "ports": [
+                    {
+                      "containerPort": 8000,
+                      "name": "http"
+                    }
+                  ],
+                  "readinessProbe": {
+                    "httpGet": {
+                      "path": "/health",
+                      "port": "http"
+                    },
+                    "periodSeconds": 10
+                  },
+                  "resources": {
+                    "limits": {
+                      "memory": "24Gi",
+                      "nvidia.com/gpu": "1"
+                    },
+                    "requests": {
+                      "cpu": "4",
+                      "memory": "16Gi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 36,
+                    "httpGet": {
+                      "path": "/health",
+                      "port": "http"
+                    },
+                    "periodSeconds": 10
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/models",
+                      "name": "model-cache"
+                    },
+                    {
+                      "mountPath": "/dev/shm",
+                      "name": "shm"
+                    }
+                  ]
+                }
+              ],
+              "serviceAccountName": "llm-gateway",
+              "volumes": [
+                {
+                  "name": "model-cache",
+                  "persistentVolumeClaim": {
+                    "claimName": "model-cache"
+                  }
+                },
+                {
+                  "emptyDir": {
+                    "medium": "Memory",
+                    "sizeLimit": "8Gi"
+                  },
+                  "name": "shm"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "component": {
+        "version": "apps/v1",
+        "kind": "Deployment",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "7527db16-9c2b-4f67-8ff9-9c8d9006dac3",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "llm-gateway",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-image": "none",
+        "background-opacity": 0.5,
+        "border-width": 2,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/deployment-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/deployment-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/deployment-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "parent",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/component": "gateway",
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "llm-gateway"
+        },
+        "spec": {
+          "replicas": 2,
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "llm-gateway"
+            }
+          },
+          "template": {
+            "metadata": {
+              "labels": {
+                "app.kubernetes.io/name": "llm-gateway",
+                "app.kubernetes.io/part-of": "vllm-platform"
+              }
+            },
+            "spec": {
+              "containers": [
+                {
+                  "args": [
+                    "--config=/etc/litellm/config.yaml",
+                    "--port=4000",
+                    "--num_workers=4"
+                  ],
+                  "env": [
+                    {
+                      "name": "VLLM_API_KEY",
+                      "valueFrom": {
+                        "configMapKeyRef": {
+                          "key": "VLLM_API_KEY",
+                          "name": "gateway-routing"
+                        }
+                      }
+                    }
+                  ],
+                  "image": "ghcr.io/berriai/litellm:main-stable",
+                  "livenessProbe": {
+                    "httpGet": {
+                      "path": "/health/liveliness",
+                      "port": "http"
+                    },
+                    "initialDelaySeconds": 30,
+                    "periodSeconds": 20
+                  },
+                  "name": "litellm",
+                  "ports": [
+                    {
+                      "containerPort": 4000,
+                      "name": "http"
+                    }
+                  ],
+                  "readinessProbe": {
+                    "httpGet": {
+                      "path": "/health/readiness",
+                      "port": "http"
+                    },
+                    "initialDelaySeconds": 10,
+                    "periodSeconds": 10
+                  },
+                  "resources": {
+                    "limits": {
+                      "cpu": "2",
+                      "memory": "1Gi"
+                    },
+                    "requests": {
+                      "cpu": "500m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "volumeMounts": [
+                    {
+                      "mountPath": "/etc/litellm",
+                      "name": "routing"
+                    }
+                  ]
+                }
+              ],
+              "serviceAccountName": "llm-gateway",
+              "volumes": [
+                {
+                  "configMap": {
+                    "name": "gateway-routing"
+                  },
+                  "name": "routing"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "component": {
+        "version": "apps/v1",
+        "kind": "Deployment",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "f3062b02-2d32-466b-8795-1eaacaea3d7e",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-primary",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-position-y": "4.5",
+        "height": 20,
+        "padding": 12,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-triangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/service-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/service-white.svg",
+        "width": 20
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm-primary",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-primary"
+        },
+        "spec": {
+          "ports": [
+            {
+              "name": "http",
+              "port": 8000,
+              "targetPort": "http"
+            }
+          ],
+          "selector": {
+            "app.kubernetes.io/name": "vllm-primary"
+          },
+          "type": "ClusterIP"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "Service",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "9bf881ac-cb91-4992-9679-3f355179ae0d",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-coder",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-position-y": "4.5",
+        "height": 20,
+        "padding": 12,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-triangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/service-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/service-white.svg",
+        "width": 20
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm-coder",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-coder"
+        },
+        "spec": {
+          "ports": [
+            {
+              "name": "http",
+              "port": 8000,
+              "targetPort": "http"
+            }
+          ],
+          "selector": {
+            "app.kubernetes.io/name": "vllm-coder"
+          },
+          "type": "ClusterIP"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "Service",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "10b44b48-ed7e-4ce5-9325-326816e42d9e",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "llm-gateway",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-position-y": "4.5",
+        "height": 20,
+        "padding": 12,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-triangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/service-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/service-white.svg",
+        "width": 20
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "llm-gateway"
+        },
+        "spec": {
+          "ports": [
+            {
+              "name": "http",
+              "port": 4000,
+              "targetPort": "http"
+            }
+          ],
+          "selector": {
+            "app.kubernetes.io/name": "llm-gateway"
+          },
+          "type": "ClusterIP"
+        }
+      },
+      "component": {
+        "version": "v1",
+        "kind": "Service",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "c9549121-6ec0-43ab-b059-8acecab7a2aa",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "llm-gateway",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "circle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/ingress-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/ingress-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "annotations": {
+            "nginx.ingress.kubernetes.io/proxy-body-size": "16m",
+            "nginx.ingress.kubernetes.io/proxy-buffering": "off",
+            "nginx.ingress.kubernetes.io/proxy-read-timeout": "900",
+            "nginx.ingress.kubernetes.io/proxy-send-timeout": "900"
+          },
+          "labels": {
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "llm-gateway"
+        },
+        "spec": {
+          "ingressClassName": "nginx",
+          "rules": [
+            {
+              "host": "llm.internal",
+              "http": {
+                "paths": [
+                  {
+                    "backend": {
+                      "service": {
+                        "name": "llm-gateway",
+                        "port": {
+                          "name": "http"
+                        }
+                      }
+                    },
+                    "path": "/",
+                    "pathType": "Prefix"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "component": {
+        "version": "networking.k8s.io/v1",
+        "kind": "Ingress",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "43eabadb-cc52-4a97-b636-3a37a2c9ad55",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-primary",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "concave-hexagon",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/poddisruptionbudget-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/poddisruptionbudget-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "vllm-primary",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-primary"
+        },
+        "spec": {
+          "minAvailable": 1,
+          "selector": {
+            "matchLabels": {
+              "app.kubernetes.io/name": "vllm-primary"
+            }
+          }
+        }
+      },
+      "component": {
+        "version": "policy/v1",
+        "kind": "PodDisruptionBudget",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "42e0dd3d-cd58-4777-bd50-4ada4448bd35",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "vllm-egress",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "circle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/networkpolicy-color.svg",
+        "svgComplete": "",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/networkpolicy-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": false,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "vllm-egress"
+        },
+        "spec": {
+          "egress": [
+            {
+              "ports": [
+                {
+                  "port": 53,
+                  "protocol": "UDP"
+                },
+                {
+                  "port": 53,
+                  "protocol": "TCP"
+                }
+              ]
+            },
+            {
+              "ports": [
+                {
+                  "port": 443,
+                  "protocol": "TCP"
+                }
+              ]
+            }
+          ],
+          "podSelector": {
+            "matchLabels": {
+              "app.kubernetes.io/part-of": "vllm-platform"
+            }
+          },
+          "policyTypes": [
+            "Egress"
+          ]
+        }
+      },
+      "component": {
+        "version": "networking.k8s.io/v1",
+        "kind": "NetworkPolicy",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "0c3e118b-b42b-40f4-b2c7-7171e80e3955",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "llm-gateway",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-image": "none",
+        "background-opacity": 0.5,
+        "border-width": 2,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "round-rectangle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/horizontalpodautoscaler-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/horizontalpodautoscaler-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/horizontalpodautoscaler-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "parent",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "annotations": {
+            "vllm.io/note": "workers scale on queue depth via prometheus-adapter, out of scope here"
+          },
+          "labels": {
+            "app.kubernetes.io/name": "llm-gateway",
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "llm-gateway"
+        },
+        "spec": {
+          "maxReplicas": 6,
+          "minReplicas": 2,
+          "scaleTargetRef": {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "name": "llm-gateway"
+          },
+          "targetCPUUtilizationPercentage": 70
+        }
+      },
+      "component": {
+        "version": "autoscaling/v1",
+        "kind": "HorizontalPodAutoscaler",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "677cc1c7-bf4b-4c93-83db-a7b9473ea7f0",
+      "schemaVersion": "components.meshery.io/v1beta2",
+      "version": "v1.0.0",
+      "displayName": "model-cache-gc",
+      "description": "",
+      "format": "",
+      "model": {
+        "id": "3cc40dcc-1378-54be-aabb-84cb9c9f824a",
+        "schemaVersion": "models.meshery.io/v1beta2",
+        "version": "v1.0.0",
+        "name": "kubernetes",
+        "displayName": "Kubernetes",
+        "status": "enabled",
+        "registrant": {
+          "id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+          "name": "GitHub",
+          "type": "source",
+          "subType": "git",
+          "kind": "github",
+          "status": "registered",
+          "created_at": "2026-11-30T00:50:57.253839493Z",
+          "updated_at": "2026-11-30T00:51:16.275674145Z",
+          "deleted_at": null,
+          "schemaVersion": ""
+        },
+        "connection_id": "f5995382-6fb7-9cff-002a-4a471cbd0c7e",
+        "category": {
+          "id": "9ca27d0d-66ce-42a9-8c85-6236563f2ddb",
+          "name": "Orchestration & Management"
+        },
+        "subCategory": "Scheduling & Orchestration",
+        "metadata": {
+          "isAnnotation": false,
+          "primaryColor": "#326CE5",
+          "secondaryColor": "#7aa1f0",
+          "shape": "circle",
+          "styleOverrides": "",
+          "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/kubernetes-color.svg",
+          "svgComplete": "",
+          "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/kubernetes-white.svg"
+        },
+        "model": {
+          "version": "v1.38.0-beta.0"
+        },
+        "components_count": 0,
+        "relationships_count": 0,
+        "created_at": "2026-11-30T00:51:11.678932471Z",
+        "updated_at": "2026-11-30T00:51:11.678932471Z",
+        "components": null,
+        "relationships": null
+      },
+      "modelReference": {
+        "displayName": "",
+        "id": "00000000-0000-0000-0000-000000000000",
+        "model": {
+          "version": ""
+        },
+        "name": "",
+        "registrant": {
+          "kind": ""
+        },
+        "version": ""
+      },
+      "styles": {
+        "background-image": "none",
+        "background-opacity": 0.5,
+        "border-width": 2,
+        "primaryColor": "#326CE5",
+        "secondaryColor": "#7aa1f0",
+        "shape": "circle",
+        "svgColor": "ui/public/static/img/meshmodels/kubernetes/color/cronjob-color.svg",
+        "svgComplete": "ui/public/static/img/meshmodels/kubernetes/complete/cronjob-complete.svg",
+        "svgWhite": "ui/public/static/img/meshmodels/kubernetes/white/cronjob-white.svg"
+      },
+      "capabilities": [],
+      "status": "enabled",
+      "metadata": {
+        "configurationUISchema": "",
+        "genealogy": "parent",
+        "instanceDetails": null,
+        "isAnnotation": false,
+        "isNamespaced": true,
+        "published": false,
+        "source_uri": "git://github.com/kubernetes/kubernetes/master/api/openapi-spec/v3"
+      },
+      "configuration": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/part-of": "vllm-platform"
+          },
+          "name": "model-cache-gc"
+        },
+        "spec": {
+          "concurrencyPolicy": "Forbid",
+          "jobTemplate": {
+            "spec": {
+              "template": {
+                "metadata": {
+                  "labels": {
+                    "app.kubernetes.io/component": "maintenance",
+                    "app.kubernetes.io/part-of": "vllm-platform"
+                  }
+                },
+                "spec": {
+                  "containers": [
+                    {
+                      "command": [
+                        "sh",
+                        "-c",
+                        "find /models/huggingface/hub -name '*.incomplete' -mtime +1 -delete"
+                      ],
+                      "image": "busybox:1.36",
+                      "name": "gc",
+                      "volumeMounts": [
+                        {
+                          "mountPath": "/models",
+                          "name": "model-cache"
+                        }
+                      ]
+                    }
+                  ],
+                  "restartPolicy": "OnFailure",
+                  "volumes": [
+                    {
+                      "name": "model-cache",
+                      "persistentVolumeClaim": {
+                        "claimName": "model-cache"
+                      }
+                    }
+                  ]
+                }
+              },
+              "ttlSecondsAfterFinished": 3600
+            }
+          },
+          "schedule": "0 4 * * 0",
+          "successfulJobsHistoryLimit": 1
+        }
+      },
+      "component": {
+        "version": "batch/v1",
+        "kind": "CronJob",
+        "schema": ""
+      },
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "relationships": []
+}
